@@ -15,12 +15,12 @@ const { paginasDelIndice } = require("./paginas_onlyoffice.js");
 
 // --- Datos de la portada. Cambiar aquí y volver a generar ---
 
-const FECHA_LARGA = "26 de noviembre de 2026";
-const FECHA_CORTA = "26/11/2026";
+const FECHA_LARGA = "15 de noviembre de 2026";
+const FECHA_CORTA = "15/11/2026";
 const PRODUCTO = "Informe técnico de optimización, validación funcional y entrega final del módulo inmersivo";
 const CABECERA = "Optimización, validación funcional y entrega del módulo inmersivo";
 
-// Fecha de entrega confirmada (26/11/2026). Con true iría subrayada en rojo, como provisional.
+// Fecha de entrega confirmada (15/11/2026). Ningún hecho fechado del texto puede ser posterior. Con true iría subrayada en rojo, como provisional.
 const FECHA_PROVISIONAL = false;
 
 const ENTREGABLES = [
@@ -368,7 +368,6 @@ table([["Fecha", 0.9], ["Prueba", 1.6], ["Participantes", 1.3], ["Resultado", 2.
   ["11/11/2026", "Comprobación automática de la escena y prueba en Play, tras la revisión de cierre", "Equipo de desarrollo", `Sin fallos en las dos dificultades; ${CONEXIONES} conexiones de eventos revisadas, ninguna vacía ni sin destino`],
   ["11/11/2026", "Prueba del servidor de datos de la universidad", "Equipo de desarrollo", "Comprobación de conexión y envío de un archivo de prueba correctos con la dirección nueva"],
   ["11/11/2026", "Prueba final en el visor, durante la capacitación en el uso del módulo", "Estudiantes, con el equipo de desarrollo, en visores Meta Quest 3S", "Sesiones completas de principio a fin. Observaciones: obstáculos de la sala 1 que tapaban el camino, falta de aviso con una sola opción correcta en la sala 2, lados de los destinos de la sala 3 y guion que no coincidía con lo que se ve. Se atendieron en la revisión final (Tabla {{Observaciones recibidas y respuesta}})"],
-  ["17/11/2026", "Comprobación automática de la escena y prueba en Play de la versión 1.0.0", "Equipo de desarrollo", "Sin fallos en las dos dificultades; archivo de datos de la prueba validado con la herramienta del formato"],
 ], { title: "Registro de pruebas finales" });
 
 heading(2, "Errores corregidos");
@@ -433,7 +432,7 @@ table([["Elemento", 1.4], ["Ubicación", 1.7], ["Contenido", 3]], [
   ["Plan de prueba", "Docs/Pruebas/", "Prueba guionizada del registro de datos con el resultado esperado"],
   ["Documento de diseño", "Docs/Codea2_GDD.docx", "Diseño del juego y guion"],
   ["Informes", "Docs/Informe-Mes1 a Mes3", "Informes técnicos de los tres productos"],
-  ["Capacitación técnica", "Docs/Capacitacion-Tecnica-Codigo.pptx", "Presentación de la sesión del 18/11/2026 sobre el código, con notas para el presentador; capturas y listados de la escena en Docs/Capacitacion/"],
+  ["Capacitación técnica", "Docs/Capacitacion-Tecnica-Codigo.pptx", "Presentación para la sesión de capacitación técnica sobre el código, con notas para el presentador; capturas y listados de la escena en Docs/Capacitacion/"],
   ["Herramientas de apoyo", "Docs/Herramientas/", "Scripts para resolver niveles, validar el registro de datos, compilar sin abrir Unity y generar los documentos"],
 ], { title: "Contenido de la entrega" });
 
@@ -561,8 +560,8 @@ table([["Mejora", 3.2], ["Motivo", 2.6]], [
 ], { title: "Mejoras futuras propuestas" });
 
 heading(2, "Sesión de transferencia técnica");
-para("La transferencia se hizo en dos sesiones presenciales. El 11 de noviembre de 2026 se capacitó a estudiantes en el uso del módulo con los visores Meta Quest 3S: colocación del visor y los mandos, pantalla del supervisor y recorrido completo de la experiencia. Esa sesión sirvió además como prueba final en el visor (sección {{§Registro de pruebas finales}}).");
-para("El 18 de noviembre de 2026 se presentó el proyecto en una sesión de entrega y capacitación técnica de unos 45 minutos, con profesores de Computación y estudiantes de TIC. Se apoyó en la presentación Docs/Capacitacion-Tecnica-Codigo.pptx (38 diapositivas, con notas para el presentador y capturas de la escena) y siguió el programa de la Tabla {{Programa de la sesión de transferencia técnica}}.");
+para("La transferencia se organiza en dos sesiones presenciales. El 11 de noviembre de 2026 se capacitó a estudiantes en el uso del módulo con los visores Meta Quest 3S: colocación del visor y los mandos, pantalla del supervisor y recorrido completo de la experiencia. Esa sesión sirvió además como prueba final en el visor (sección {{§Registro de pruebas finales}}).");
+para("La segunda es una sesión de entrega y capacitación técnica de 30 a 45 minutos para los profesores de Computación y los estudiantes de TIC, programada para el 18 de noviembre de 2026. Para ella se preparó la presentación Docs/Capacitacion-Tecnica-Codigo.pptx (38 diapositivas, con notas para el presentador y capturas de la escena), que sigue el programa de la Tabla {{Programa de la sesión de transferencia técnica}}.");
 table([["Bloque", 1.4], ["Contenido", 4]], [
   ["El proyecto", "Objetivo del módulo, recorrido de una sesión y tecnologías usadas"],
   ["Arquitectura", "Escenas, carpetas y subsistemas, y dónde está cada parte"],
@@ -572,8 +571,7 @@ table([["Bloque", 1.4], ["Contenido", 4]], [
   ["Datos", "Formato del registro, variables, envío al servidor y sesiones pendientes"],
   ["Trabajar con el proyecto", "Herramientas del menú Tools → Codea, cambios habituales y documentación; preguntas"],
 ], { title: "Programa de la sesión de transferencia técnica" });
-para("En la sesión se entregaron el proyecto, el APK de la versión 1.0.0 y la documentación de la Tabla {{Contenido de la entrega}}, y se resolvieron las dudas de los asistentes sobre el código y el registro de datos. Los ajustes posteriores quedan a cargo del equipo del proyecto, con las recomendaciones de la sección {{§Recomendaciones de mantenimiento}}.");
-figure(path.join(__dirname, "..", "Entregable-Mes3", "fotos", "presentacion_1811_sala.jpg"), "Sesión de entrega y capacitación técnica del 18/11/2026", null, 7);
+para("En esa sesión se entregan el proyecto, el APK de la versión 1.0.0 y la documentación de la Tabla {{Contenido de la entrega}}, y se reserva un tiempo para las dudas de los asistentes sobre el código y el registro de datos. Los ajustes posteriores quedan a cargo del equipo del proyecto, con las recomendaciones de la sección {{§Recomendaciones de mantenimiento}}.");
 
 
 // =====================================================================================

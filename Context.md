@@ -263,12 +263,13 @@ la rama `dev`**: nada de ramas nuevas (la `informe-mes2` se juntó en `dev` y se
 **Informe del mes 3 (27/10/2026):** `Docs/Informe-Mes3.docx`, Producto 3 ("Informe técnico de
 optimización, validación funcional y entrega final del módulo inmersivo"; 3.1, 3.2 y 3.3). Se genera
 con `node Docs/Herramientas/generar_informe_mes3.js` y es **el único documento de informe que queda
-abierto**: los de los meses 1 y 2 ya no se tocan. **Entregado el 26/11/2026, sin nada en rojo** (portada con esa fecha).
+abierto**: los de los meses 1 y 2 ya no se tocan. **Entregado sin nada en rojo, con fecha de entrega 15/11/2026** (portada; ningún hecho fechado posterior: la
+comprobación del 17/11 no figura y la sesión técnica del 18/11 aparece como programada, sin su foto).
 Cerrado así, por decisión del usuario: la **prueba final en el visor es la capacitación de uso del 11/11/2026** con estudiantes
 (sus observaciones son las filas "Revisión final"); **RNF-01 y RNF-02 "Cumple, sin medición formal"** (no se midió con OVR
 Metrics; queda como mejora futura); las locuciones de la revisión final (9.1–17 y 22) figuran como grabadas e integradas
 (**grabadas, pero aún no subidas al proyecto**: al recibirlas, `Asignar la voz del narrador`); alturas y feedback del Esc. 2
-se dan por suficientes; **transferencia técnica el 18/11/2026** con `Docs/Capacitacion-Tecnica-Codigo.pptx`. Fotos de las dos
+se dan por suficientes; **transferencia técnica del 18/11/2026** (programada, en el informe) con `Docs/Capacitacion-Tecnica-Codigo.pptx`. Fotos de las dos
 sesiones en `Docs/Entregable-Mes3/fotos/`. El texto entre ⟨ ⟩ del script sigue saliendo en rojo si se añade algo pendiente. Figuras en `Docs/Entregable-Mes3/capturas/` (`CODEA_CAPTURAS` con esa carpeta y
 `CodeaCaptures.RunBatch`). El proyecto pasa a la **versión 1.0.0** (código 2) en `ProjectSettings`.
 
