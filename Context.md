@@ -263,12 +263,13 @@ la rama `dev`**: nada de ramas nuevas (la `informe-mes2` se juntó en `dev` y se
 **Informe del mes 3 (27/10/2026):** `Docs/Informe-Mes3.docx`, Producto 3 ("Informe técnico de
 optimización, validación funcional y entrega final del módulo inmersivo"; 3.1, 3.2 y 3.3). Se genera
 con `node Docs/Herramientas/generar_informe_mes3.js` y es **el único documento de informe que queda
-abierto**: los de los meses 1 y 2 ya no se tocan. **Fecha de entrega 15/11/2026, confirmada** (`FECHA_PROVISIONAL = false`,
-sin subrayar). Ningún dato del texto puede ser posterior a esa fecha: los ajustes del 16/11 figuran como "Revisión final" sin fecha.
-**El texto entre ⟨ ⟩ del script sale en rojo y entre corchetes: son los datos que faltan** (fecha y
-participantes de la revisión de la 0.9.0, prueba final en el visor, medición de FPS y carga, fecha de
-grabación de las locuciones, compilación de la 1.0.0, keystore, alturas y distancias, sesión de
-transferencia). Figuras en `Docs/Entregable-Mes3/capturas/` (`CODEA_CAPTURAS` con esa carpeta y
+abierto**: los de los meses 1 y 2 ya no se tocan. **Entregado el 26/11/2026, sin nada en rojo** (portada con esa fecha).
+Cerrado así, por decisión del usuario: la **prueba final en el visor es la capacitación de uso del 11/11/2026** con estudiantes
+(sus observaciones son las filas "Revisión final"); **RNF-01 y RNF-02 "Cumple, sin medición formal"** (no se midió con OVR
+Metrics; queda como mejora futura); las locuciones de la revisión final (9.1–17 y 22) figuran como grabadas e integradas
+(**grabadas, pero aún no subidas al proyecto**: al recibirlas, `Asignar la voz del narrador`); alturas y feedback del Esc. 2
+se dan por suficientes; **transferencia técnica el 18/11/2026** con `Docs/Capacitacion-Tecnica-Codigo.pptx`. Fotos de las dos
+sesiones en `Docs/Entregable-Mes3/fotos/`. El texto entre ⟨ ⟩ del script sigue saliendo en rojo si se añade algo pendiente. Figuras en `Docs/Entregable-Mes3/capturas/` (`CODEA_CAPTURAS` con esa carpeta y
 `CodeaCaptures.RunBatch`). El proyecto pasa a la **versión 1.0.0** (código 2) en `ProjectSettings`.
 
 - **02/11/2026, feedback de las sesiones, solo código** (compila; 👓 sin probar en Play ni en el visor;

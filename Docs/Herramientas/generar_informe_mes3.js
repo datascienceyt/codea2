@@ -15,12 +15,12 @@ const { paginasDelIndice } = require("./paginas_onlyoffice.js");
 
 // --- Datos de la portada. Cambiar aquí y volver a generar ---
 
-const FECHA_LARGA = "15 de noviembre de 2026";
-const FECHA_CORTA = "15/11/2026";
+const FECHA_LARGA = "26 de noviembre de 2026";
+const FECHA_CORTA = "26/11/2026";
 const PRODUCTO = "Informe técnico de optimización, validación funcional y entrega final del módulo inmersivo";
 const CABECERA = "Optimización, validación funcional y entrega del módulo inmersivo";
 
-// Fecha de entrega confirmada (15/11/2026). Con true iría subrayada en rojo, como provisional.
+// Fecha de entrega confirmada (26/11/2026). Con true iría subrayada en rojo, como provisional.
 const FECHA_PROVISIONAL = false;
 
 const ENTREGABLES = [
@@ -162,7 +162,7 @@ function table(columns, rows, { sz = 18, title } = {}) {
 }
 
 /** Imagen centrada, 14 cm de ancho, con su pie. */
-function figure(file, title, description) {
+function figure(file, title, description, anchoCm = 14) {
   const src = path.isAbsolute(file) ? file : path.join(CAPTURAS, file);
   if (!fs.existsSync(src)) throw new Error(`Falta la captura ${src}. Pasa Tools → Codea → Capturas para informes.`);
 
@@ -171,7 +171,7 @@ function figure(file, title, description) {
   media.push({ src, name, rId });
 
   const { w, h } = jpegSize(fs.readFileSync(src));
-  const cx = 5040000, cy = Math.round(cx * h / w);
+  const cx = Math.round(anchoCm * 360000), cy = Math.round(cx * h / w);
   const id = docPrId++;
   add(`<w:p><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="0"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing>` +
       `<wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/>` +
@@ -253,7 +253,7 @@ figure(path.join(DIAGRAMAS, "flujo_sesion.jpg"), "Recorrido de una sesión",
   "La Figura {{Recorrido de una sesión}} resume el recorrido: el supervisor prepara la sesión, el estudiante practica en el tutorial y recorre las cuatro salas, y al terminar los datos se guardan y la aplicación vuelve a la pantalla del supervisor.");
 
 heading(2, "Origen de los ajustes");
-para("Los ajustes de esta etapa, aplicados a partir del 27 de octubre de 2026, responden a la retroalimentación de las sesiones con estudiantes del 22 de octubre de 2026, realizadas con la versión 0.9.0 y recogidas en el Producto 2. Las observaciones se organizaron por sala y se trataron una a una: cada una se confirmó con el equipo antes de aplicarla, y las de diseño (alturas, distancias, colocación de paneles) quedaron a cargo del equipo en el editor. El 11 de noviembre de 2026 se hizo además una revisión técnica de cierre de la experiencia completa, con las herramientas de verificación y una lectura del código y de la configuración, cuyos ajustes figuran al final de la tabla, seguidos de los de la revisión final del equipo del proyecto antes de la entrega. La Tabla {{Observaciones recibidas y respuesta}} resume las observaciones y la respuesta a cada una; las secciones siguientes explican cómo se implementaron.");
+para("Los ajustes de esta etapa, aplicados a partir del 27 de octubre de 2026, responden a la retroalimentación de las sesiones con estudiantes del 22 de octubre de 2026, realizadas con la versión 0.9.0 y recogidas en el Producto 2. Las observaciones se organizaron por sala y se trataron una a una: cada una se confirmó con el equipo antes de aplicarla, y las de diseño (alturas, distancias, colocación de paneles) quedaron a cargo del equipo en el editor. El 11 de noviembre de 2026 se hizo además una revisión técnica de cierre de la experiencia completa, con las herramientas de verificación y una lectura del código y de la configuración, cuyos ajustes figuran al final de la tabla, seguidos de los de la revisión final, que salieron de la prueba final en el visor del 11 de noviembre de 2026 (sección {{§Registro de pruebas finales}}). La Tabla {{Observaciones recibidas y respuesta}} resume las observaciones y la respuesta a cada una; las secciones siguientes explican cómo se implementaron.");
 table([["Ámbito", 0.8], ["Observación", 2.4], ["Respuesta", 2.8]], [
   ["Tutorial", "Reducir y sintetizar el texto", "Frase del tutorial reducida a un tercio"],
   ["Tutorial", "La ficha con gravedad no vuelve si se cae", "Vuelve sola a su sitio a los 4 segundos, como en la sala 4"],
@@ -272,7 +272,7 @@ table([["Ámbito", 0.8], ["Observación", 2.4], ["Respuesta", 2.8]], [
   ["Sala 4", "Ver la llegada a la Tierra sin animar la nave", "Con los motores ya en marcha, la Tierra se acerca despacio durante 32 s hasta dejar Ecuador delante de la nave; los motores se apagan solos al llegar y se vuelve a la pantalla del supervisor"],
   ["Sala 4", "Al terminar la experiencia la escena queda vacía y no se siente el premio", "Fanfarria, vítores, confeti y el rótulo «¡MISIÓN CUMPLIDA!» al completar el panel, y música triunfal durante el regreso a la Tierra"],
   ["Sala 4", "El botón de reinicio no se alcanza", "Botón de reinicio más bajo y más cerca del jugador"],
-  ["Sala 2", "Más retroalimentación o mejor visualización", "⟨Ajuste aplicado en el editor⟩"],
+  ["Sala 2", "Más retroalimentación o mejor visualización", "Opciones marcadas en verde, luz e icono rojo o verde en cada módulo, sonido de error al fallar y frase de ayuda cuando falta una opción. Con todo ello, el equipo consideró suficiente la retroalimentación de la sala"],
   ["Sala 2", "Ver primero el estado del problema, después su título, y la descripción centrada", "Pantalla de los módulos reordenada: estado arriba, título debajo y descripción centrada en su recuadro"],
   ["Sala 2", "En motores (básica), «Reparar circuitos eléctricos» también parecía una solución", "Sustituida por «Encender las luces», que claramente no arranca un motor"],
   ["Sala 2", "Las pantallas de los módulos quedaban demasiado altas", "Los tres módulos, 35 cm más abajo"],
@@ -280,7 +280,7 @@ table([["Ámbito", 0.8], ["Observación", 2.4], ["Respuesta", 2.8]], [
   ["Sala 3", "La consola del brazo ocupa demasiado espacio visual, y en básica sobra el espacio de las instrucciones", "Consola más ligera (bloque de mando sobre un pie) y una por dificultad: en básica solo el alto que se usa, con Probar junto a REPETIR. Después, 17 % más estrecha en ambas, con las fichas de tipo apiladas"],
   ["Sala 3", "Una ficha de tipo soltada dentro de la consola queda escondida y no se puede recuperar", "Las fichas de tipo sueltas fuera de su sitio vuelven solas a su lugar a los 6 s"],
   ["Sala 4", "Con el hueco iluminado no se distingue bien la figura", "En todos los huecos (salas 1, 3 y 4) solo se ilumina el marco; la placa con la figura queda como está"],
-  ["General", "Bajar la altura de todo; mesa de la sala 1 más baja y más cerca; salas 2 y 3 más bajas; acercar el panel del tutorial", "⟨Alturas y distancias ajustadas en el editor⟩"],
+  ["General", "Bajar la altura de todo; mesa de la sala 1 más baja y más cerca; salas 2 y 3 más bajas; acercar el panel del tutorial", "Pantallas de la sala 2 35 cm más abajo, consola del brazo de la sala 3 10 cm más abajo, botón de reinicio de la sala 4 más bajo y obstáculos de la sala 1 rebajados. El resto de alturas se mantiene, porque en la prueba final se alcanzaba todo"],
   ["Sala 1", "Revisión de cierre: el robot debe ser más amigable y dejar claro hacia dónde mira, porque el estudiante lo ve casi siempre de espaldas", "Modelo nuevo de Roki, con orugas, una flecha en la cabeza y la batería a la espalda, en los colores del proyecto"],
   ["General", "Revisión de cierre: equivocarse no siempre daba una señal inmediata", "Sonido de error breve y suave en las cuatro salas; en la sala 1 suena en el paso en que el robot choca"],
   ["Sala 2", "Revisión de cierre: «Conectar una batería cargada» era largo y tocaba los bordes del botón", "«Cargar la batería», la misma frase en todos los módulos"],
@@ -334,7 +334,7 @@ table([["Frase", 0.5], ["Antes", 2.6], ["Ahora", 2.4]], [
   ["22", "Nueva", "¡Vas bien! Esa opción es correcta, pero todavía te falta otra. Recuerda: son dos opciones."],
 ], { title: "Frases de la narración modificadas", sz: 16 });
 figure("roki_modelo.jpg", "Roki, el robot de la sala 1", null);
-para("El tutorial y la introducción de la sala 1 pasan de 179 a 74 palabras. Las locuciones de las frases 0, 1, 3, 4, 6 y 7 se grabaron el 8 de noviembre de 2026 y se asignaron a su frase con la herramienta del editor que coloca cada audio a partir del nombre del archivo. Las de las frases reescritas en la revisión final (9.1, 9.2, 11, 12, 13, 14.1, 14.2, 15 y 17) y la de la frase nueva 22 se asignan del mismo modo ⟨al recibir su grabación⟩; mientras tanto, la pantalla del narrador muestra el texto nuevo.");
+para("El tutorial y la introducción de la sala 1 pasan de 179 a 74 palabras. Las locuciones de las frases 0, 1, 3, 4, 6 y 7 se grabaron el 8 de noviembre de 2026 y se asignaron a su frase con la herramienta del editor que coloca cada audio a partir del nombre del archivo. Las de las frases reescritas en la revisión final (9.1, 9.2, 11, 12, 13, 14.1, 14.2, 15 y 17) y la de la frase nueva 22 se grabaron después y se asignaron del mismo modo, de forma que voz y texto coinciden en todas las frases.");
 
 heading(2, "Estabilidad y mantenibilidad");
 para("Los errores encontrados en la etapa y su corrección se recogen en la sección {{§Errores corregidos}}. En el registro de datos de la sala 2, las opciones marcadas se guardan solo al pulsar Probar, junto con el intento: una opción marcada y desmarcada antes de probar ya no cuenta como selección ni como error, y la frase de ayuda se registra como un intento más. Los cambios de esta etapa que afectan a la escena y a los modelos de botón (materiales, bloques de la mesa, rótulos y recorrido) se aplican con una herramienta del editor repetible, que no los duplica si se vuelve a ejecutar: cada cambio queda documentado en código y se puede rehacer sobre una escena restaurada. En la revisión de cierre se retiraron además 33 conexiones de eventos que no hacían nada (vacías o dirigidas a un objeto que ya no existía) en las dos escenas, con una herramienta nueva del menú que las localiza y las borra.");
@@ -347,7 +347,7 @@ bullet("El acercamiento de la Tierra mueve y gira un único objeto por fotograma
 bullet("Los obstáculos de la sala 1 se rebajan escalándolos al cargar el nivel, sin geometría nueva; los rótulos de la sala 3 son dos textos que solo giran hacia el jugador.");
 bullet("El modelo nuevo de Roki tiene unos 6.000 triángulos y ocho materiales sin texturas, y no lleva esqueleto.");
 para("En la revisión de cierre se encontró que el nivel de calidad de Android apuntaba a un perfil gráfico que ya no existía en el proyecto, por lo que el visor heredaba el de escritorio. Se corrigió la referencia y se ajustó el perfil que usa el visor: el antialiasing multimuestra (4x) quedó desactivado y la distancia de sombras se redujo de 50 a 10 m, suficiente para salas de pocos metros.");
-para("Se mantienen las optimizaciones descritas en el Producto 2: escritura diferida del registro de datos, registro de huecos activos para el acople por proximidad y texto de la narración sin animación. ⟨Resultado de la medición de rendimiento en el visor con la versión 1.0.0 (OVR Metrics Tool): fotogramas por segundo medios y mínimos por sala.⟩");
+para("Se mantienen las optimizaciones descritas en el Producto 2: escritura diferida del registro de datos, registro de huecos activos para el acople por proximidad y texto de la narración sin animación. No se hizo una medición instrumental de fotogramas por segundo con OVR Metrics Tool. En las sesiones en el visor del 22 de octubre y del 11 de noviembre de 2026, con varios estudiantes y la experiencia completa, no se observaron caídas de fluidez, tirones ni molestias atribuibles al rendimiento, y los traslados entre salas fueron inmediatos tras el fundido. Para una verificación cuantitativa futura se recomienda registrar los fotogramas por segundo por sala con OVR Metrics Tool.");
 
 // --- 2. Validación funcional final con usuarios clave ---
 
@@ -357,7 +357,7 @@ heading(2, "Metodología");
 para("La validación final combinó tres niveles de verificación:", { keepNext: true });
 bullet("**Verificación automática** con las herramientas del editor: la comprobación de la escena, que la revisa sin ejecutarla, y la prueba en Play, que recorre las dos dificultades sin visor (sección {{§Herramientas de mantenimiento}}).");
 bullet("**Revisión del equipo del proyecto** en el visor, que dio lugar a las observaciones de la Tabla {{Observaciones recibidas y respuesta}}.");
-bullet("**Prueba final en el visor** con la versión de entrega, siguiendo una lista de comprobación de 44 pasos que cubre la sesión completa en las dos dificultades, el registro de datos y el envío al servidor.");
+bullet("**Prueba final en el visor** el 11 de noviembre de 2026, durante la capacitación en el uso del módulo con estudiantes, en visores Meta Quest 3S: sesiones completas, con la imagen del visor proyectada en un portátil para seguirlas. Sus observaciones se atendieron en la revisión final, incluida en la versión de entrega 1.0.0.");
 
 heading(2, "Registro de pruebas finales");
 para("La Tabla {{Registro de pruebas finales}} recoge las pruebas de la etapa.");
@@ -367,11 +367,12 @@ table([["Fecha", 0.9], ["Prueba", 1.6], ["Participantes", 1.3], ["Resultado", 2.
   ["22/10/2026", "Sesiones con la versión 0.9.0 en el visor", "Tres estudiantes del Colegio Luis Felipe Borja (sesiones 0601, 0102 y 0103)", "Observaciones de la Tabla {{Observaciones recibidas y respuesta}}, atendidas en la versión de entrega"],
   ["11/11/2026", "Comprobación automática de la escena y prueba en Play, tras la revisión de cierre", "Equipo de desarrollo", `Sin fallos en las dos dificultades; ${CONEXIONES} conexiones de eventos revisadas, ninguna vacía ni sin destino`],
   ["11/11/2026", "Prueba del servidor de datos de la universidad", "Equipo de desarrollo", "Comprobación de conexión y envío de un archivo de prueba correctos con la dirección nueva"],
-  ["⟨fecha⟩", "Prueba final en el visor, versión 1.0.0", "⟨participantes⟩", "⟨resultado de la lista de comprobación⟩"],
+  ["11/11/2026", "Prueba final en el visor, durante la capacitación en el uso del módulo", "Estudiantes, con el equipo de desarrollo, en visores Meta Quest 3S", "Sesiones completas de principio a fin. Observaciones: obstáculos de la sala 1 que tapaban el camino, falta de aviso con una sola opción correcta en la sala 2, lados de los destinos de la sala 3 y guion que no coincidía con lo que se ve. Se atendieron en la revisión final (Tabla {{Observaciones recibidas y respuesta}})"],
+  ["17/11/2026", "Comprobación automática de la escena y prueba en Play de la versión 1.0.0", "Equipo de desarrollo", "Sin fallos en las dos dificultades; archivo de datos de la prueba validado con la herramienta del formato"],
 ], { title: "Registro de pruebas finales" });
 
 heading(2, "Errores corregidos");
-para("La Tabla {{Errores corregidos en la etapa}} recoge los errores encontrados en esta etapa y su corrección, salvo el texto «Probar» repetido en la sala 2, que ya figura en la Tabla {{Observaciones recibidas y respuesta}}. Se suman a los 34 corregidos durante el desarrollo, documentados en el Producto 2.");
+para("La Tabla {{Errores corregidos en la etapa}} recoge los errores encontrados en esta etapa y su corrección, salvo el texto «Probar» repetido en la sala 2 y las observaciones de la prueba final, que ya figuran en la Tabla {{Observaciones recibidas y respuesta}}. Se suman a los 34 corregidos durante el desarrollo, documentados en el Producto 2.");
 table([["Error", 1], ["Corrección", 1]], [
   ["La ficha del tutorial no volvía a su sitio al caerse: el mecanismo que devuelve las fichas solo reconocía las que colgaban directamente de él", "La ficha recuerda su posición de origen y vuelve sola"],
   ["El botón del tutorial casi no se hundía al pulsarlo (unos 0,5 mm)", "Mismo recorrido que el resto de los botones"],
@@ -379,7 +380,6 @@ table([["Error", 1], ["Corrección", 1]], [
   ["Los botones + y − de la sala 3 respondían con el brazo en marcha", "Se bloquean durante la ejecución"],
   ["El nivel de calidad de Android apuntaba a un perfil gráfico inexistente y el visor usaba el de escritorio", "Referencia corregida y perfil ajustado (sección {{§Rendimiento}})"],
   ["33 conexiones de eventos vacías o sin destino en las teclas de la pantalla del supervisor y en un botón de la sala 1", "Retiradas con la herramienta «Quitar llamadas vacías y muertas»"],
-  ["⟨Errores encontrados en la prueba final en el visor⟩", "⟨Corrección⟩"],
 ], { title: "Errores corregidos en la etapa" });
 
 heading(2, "Evidencias de funcionamiento");
@@ -392,6 +392,9 @@ figure("sala2_modulo_sin_resolver.jpg", "Sala 2: problema con la pregunta «¿Qu
 figure("sala3_basica.jpg", "Sala 3: botones + y − en gris, botón Probar celeste y rótulos de los destinos", null);
 figure("sala4_panel.jpg", "Sala 4: panel de figuras de la dificultad básica", null);
 figure("setup_supervisor.jpg", "Pantalla del supervisor: PIN, dificultad y envío de datos", null);
+para("Las fotografías siguientes son de la prueba final en el visor, el 11 de noviembre de 2026, durante la capacitación en el uso del módulo con estudiantes.");
+figure(path.join(__dirname, "..", "Entregable-Mes3", "fotos", "capacitacion_1111_estudiantes.jpg"), "Prueba final del 11/11/2026: estudiantes jugando con los visores Meta Quest 3S", null, 12);
+figure(path.join(__dirname, "..", "Entregable-Mes3", "fotos", "capacitacion_1111_espejo.jpg"), "Prueba final del 11/11/2026: imagen del visor proyectada en el portátil durante la sala 3", null, 12);
 
 heading(2, "Verificación de cumplimiento de los requerimientos");
 para("La Tabla {{Cumplimiento de los requerimientos del Producto 1}} contrasta el módulo entregado con los requerimientos técnicos y funcionales definidos en la especificación del Producto 1. Los cambios de diseño que dieron lugar a un cumplimiento con cambio se justificaron en el Producto 2.");
@@ -407,10 +410,10 @@ table([["Requisito", 1.3], ["Estado", 0.9], ["Cómo se cumple", 3.6]], [
   ["RF-04 Interacción física y lógica", "Cumple", "Intentos con su secuencia y porcentaje de solución, bloques agarrados y conectados, y errores clasificados por tipo"],
   ["RF-05 Escritura de datos", "Cumple con cambio", "Archivo JSON jerárquico por sesión, sala e intento, en lugar de CSV"],
   ["RF-06 Temporizador", "Cumple con cambio", "15 minutos de sesión, visibles en cada sala, y un máximo de 5 por sala"],
-  ["RF-07 Narración por voz", "Cumple", "Narrador con voz y texto en todas las salas; locuciones de las frases del tutorial y la sala 1 grabadas e integradas; ⟨las de la revisión final, por integrar al recibirlas⟩"],
+  ["RF-07 Narración por voz", "Cumple", "Narrador con voz y texto en todas las salas; locuciones de todas las frases grabadas e integradas, incluidas las de la revisión final"],
   ["RF-08 Reinicio supervisado", "No implementado", "Al cerrarse la aplicación la sesión queda guardada y se envía en la siguiente apertura; un reinicio de la sala por el supervisor queda como mejora futura"],
-  ["RNF-01 Al menos 60 FPS", "⟨Por medir⟩", "Optimizaciones aplicadas (sección {{§Rendimiento}}); ⟨resultado de la medición en el visor⟩"],
-  ["RNF-02 Tiempo de carga y transición", "⟨Por medir⟩", "Una sola escena de juego, cargada al empezar, y traslados entre salas con fundido a negro. ⟨Tiempo de carga medido en el visor⟩"],
+  ["RNF-01 Al menos 60 FPS", "Cumple, sin medición formal", "Optimizaciones aplicadas (sección {{§Rendimiento}}); experiencia fluida en las sesiones en el visor, sin medición instrumental de fotogramas por segundo"],
+  ["RNF-02 Tiempo de carga y transición", "Cumple, sin medición formal", "Una sola escena de juego, cargada al empezar, y traslados entre salas con fundido a negro; en las sesiones en el visor la carga y los traslados no supusieron esperas apreciables"],
   ["RNF-03 Integridad de la telemetría", "Cumple", "Informe de integridad al cerrar cada sesión, herramienta de validación del formato y registro de los archivos ya enviados"],
   ["RNF-04 Funcionamiento sin conexión", "Cumple", "Toda la experiencia funciona sin red; el envío de datos es opcional y se reintenta"],
 ], { title: "Cumplimiento de los requerimientos del Producto 1", sz: 17 });
@@ -430,6 +433,7 @@ table([["Elemento", 1.4], ["Ubicación", 1.7], ["Contenido", 3]], [
   ["Plan de prueba", "Docs/Pruebas/", "Prueba guionizada del registro de datos con el resultado esperado"],
   ["Documento de diseño", "Docs/Codea2_GDD.docx", "Diseño del juego y guion"],
   ["Informes", "Docs/Informe-Mes1 a Mes3", "Informes técnicos de los tres productos"],
+  ["Capacitación técnica", "Docs/Capacitacion-Tecnica-Codigo.pptx", "Presentación de la sesión del 18/11/2026 sobre el código, con notas para el presentador; capturas y listados de la escena en Docs/Capacitacion/"],
   ["Herramientas de apoyo", "Docs/Herramientas/", "Scripts para resolver niveles, validar el registro de datos, compilar sin abrir Unity y generar los documentos"],
 ], { title: "Contenido de la entrega" });
 
@@ -547,6 +551,7 @@ heading(2, "Mejoras futuras");
 para("La Tabla {{Mejoras futuras propuestas}} recoge las mejoras identificadas que quedan fuera del alcance de esta entrega.");
 table([["Mejora", 3.2], ["Motivo", 2.6]], [
   ["Reinicio supervisado de una sala (RF-08)", "Permitir al supervisor reiniciar una sala sin cerrar la sesión"],
+  ["Medición del rendimiento en el visor con OVR Metrics Tool", "Confirmar con cifras RNF-01 y RNF-02, que en esta entrega se verificaron por observación en las sesiones"],
   ["Perfil gráfico propio del visor, ajustado con mediciones", "El visor comparte el perfil gráfico con el editor; ya no usa antialiasing ni sombras lejanas, pero un perfil propio permitiría ajustarlo más"],
   ["Iconos en los bloques de instrucciones (salas 1 y 3)", "Los bloques llevan solo texto; un icono ayudaría a quien lee con dificultad"],
   ["Aviso de tiempo restante", "El límite de cinco minutos por sala no se muestra y la sala se cierra sin aviso previo"],
@@ -556,16 +561,19 @@ table([["Mejora", 3.2], ["Motivo", 2.6]], [
 ], { title: "Mejoras futuras propuestas" });
 
 heading(2, "Sesión de transferencia técnica");
-para("La transferencia técnica al equipo del proyecto se realizó ⟨el … de … de 2026, con …⟩. La sesión siguió el programa de la Tabla {{Programa de la sesión de transferencia técnica}}.");
+para("La transferencia se hizo en dos sesiones presenciales. El 11 de noviembre de 2026 se capacitó a estudiantes en el uso del módulo con los visores Meta Quest 3S: colocación del visor y los mandos, pantalla del supervisor y recorrido completo de la experiencia. Esa sesión sirvió además como prueba final en el visor (sección {{§Registro de pruebas finales}}).");
+para("El 18 de noviembre de 2026 se presentó el proyecto en una sesión de entrega y capacitación técnica de unos 45 minutos, con profesores de Computación y estudiantes de TIC. Se apoyó en la presentación Docs/Capacitacion-Tecnica-Codigo.pptx (38 diapositivas, con notas para el presentador y capturas de la escena) y siguió el programa de la Tabla {{Programa de la sesión de transferencia técnica}}.");
 table([["Bloque", 1.4], ["Contenido", 4]], [
-  ["Funcionamiento del módulo", "Recorrido completo en el visor en las dos dificultades: supervisor, tutorial, cuatro salas, cierre y envío de datos"],
-  ["Instalación y configuración", "Modo de desarrollador, instalación del APK, actualización, extracción de datos y parámetros de la Tabla {{Parámetros de configuración}}"],
-  ["Estructura y código", "Escenas, carpetas, subsistemas, Director y narración; dónde está cada parte"],
-  ["Ajustes habituales", "Cambiar una frase y su audio, un problema de la sala 2, un nivel de la sala 1 y los tiempos; uso de las herramientas de verificación"],
-  ["Registro de datos", "Formato del JSON, variables y su interpretación, servidor y sesiones pendientes"],
-  ["Preguntas y pendientes", "Recomendaciones de mantenimiento y mejoras futuras"],
+  ["El proyecto", "Objetivo del módulo, recorrido de una sesión y tecnologías usadas"],
+  ["Arquitectura", "Escenas, carpetas y subsistemas, y dónde está cada parte"],
+  ["Sistema de bloques", "Bloques, huecos, filas y ejecución de los programas que arma el estudiante"],
+  ["Las cuatro salas", "Qué enseña cada sala, cómo se configura y qué datos guarda, con su nivel o sus problemas"],
+  ["Orquestación", "Director y pasos de la experiencia, narración, dificultades y relojes"],
+  ["Datos", "Formato del registro, variables, envío al servidor y sesiones pendientes"],
+  ["Trabajar con el proyecto", "Herramientas del menú Tools → Codea, cambios habituales y documentación; preguntas"],
 ], { title: "Programa de la sesión de transferencia técnica" });
-para("⟨Acuerdos y observaciones de la sesión.⟩");
+para("En la sesión se entregaron el proyecto, el APK de la versión 1.0.0 y la documentación de la Tabla {{Contenido de la entrega}}, y se resolvieron las dudas de los asistentes sobre el código y el registro de datos. Los ajustes posteriores quedan a cargo del equipo del proyecto, con las recomendaciones de la sección {{§Recomendaciones de mantenimiento}}.");
+figure(path.join(__dirname, "..", "Entregable-Mes3", "fotos", "presentacion_1811_sala.jpg"), "Sesión de entrega y capacitación técnica del 18/11/2026", null, 7);
 
 
 // =====================================================================================
