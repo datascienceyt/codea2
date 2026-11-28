@@ -263,14 +263,14 @@ la rama `dev`**: nada de ramas nuevas (la `informe-mes2` se juntó en `dev` y se
 **Informe del mes 3 (27/10/2026):** `Docs/Informe-Mes3.docx`, Producto 3 ("Informe técnico de
 optimización, validación funcional y entrega final del módulo inmersivo"; 3.1, 3.2 y 3.3). Se genera
 con `node Docs/Herramientas/generar_informe_mes3.js` y es **el único documento de informe que queda
-abierto**: los de los meses 1 y 2 ya no se tocan. **Entregado sin nada en rojo, con fecha de entrega 15/11/2026** (portada; ningún hecho fechado posterior:
-el 28/11/2026 se quitaron del texto los ajustes del 16–17/11, la sesión técnica del 18/11 y la presentación, y las capturas
+abierto**: los de los meses 1 y 2 ya no se tocan. **Entregado sin nada en rojo, con fecha de entrega 15/11/2026** (portada; ningún hecho fechado posterior salvo en el anexo:
+el 28/11/2026 se quitaron del texto los ajustes del 16–17/11 y la sesión técnica del 18/11 pasó a un anexo con su fecha, y las capturas
 son las del 11/11; el APK y el repositorio sí llevan esos cambios).
 Cerrado así, por decisión del usuario: la **prueba final en el visor es la capacitación de uso del 11/11/2026** con estudiantes
 (sin resultado anotado: no hay registro de observaciones); **RNF-01 y RNF-02 "Cumple, sin medición formal"** (no se midió con OVR
 Metrics; queda como mejora futura); los audios 9.1, 9.2, 11, 12, 13, 14.1, 14.2, 15, 17 y 22
 **siguen pendientes**, y el informe no los detalla (decisión del usuario, 28/11/2026); alturas y feedback del Esc. 2
-se dan por suficientes; **transferencia técnica del 18/11/2026** (fuera del informe) con `Docs/Capacitacion-Tecnica-Codigo.pptx`. Fotos de las dos
+se dan por suficientes; **transferencia técnica del 18/11/2026** (en el anexo del informe, capítulo 4, como posterior a la entrega) con `Docs/Capacitacion-Tecnica-Codigo.pptx`. Fotos de las dos
 sesiones en `Docs/Entregable-Mes3/fotos/`. El texto entre ⟨ ⟩ del script sigue saliendo en rojo si se añade algo pendiente. Figuras en `Docs/Entregable-Mes3/capturas/` (`CODEA_CAPTURAS` con esa carpeta y
 `CodeaCaptures.RunBatch`). El proyecto pasa a la **versión 1.0.0** (código 2) en `ProjectSettings`.
 
