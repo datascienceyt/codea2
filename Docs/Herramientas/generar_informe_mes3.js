@@ -376,7 +376,7 @@ figure(path.join(__dirname, "..", "Entregable-Mes3", "fotos", "capacitacion_1111
 figure(path.join(__dirname, "..", "Entregable-Mes3", "fotos", "capacitacion_1111_espejo.jpg"), "Prueba final del 11/11/2026: la sala 1 en la pantalla del portátil, con el modelo anterior de Roki", null, 12);
 
 heading(2, "Verificación de cumplimiento de los requerimientos");
-para("La Tabla {{Cumplimiento de los requerimientos del Producto 1}} contrasta el módulo entregado con los requerimientos técnicos y funcionales definidos en la especificación del Producto 1. Los cambios de diseño que dieron lugar a un cumplimiento con cambio se justificaron en el Producto 2.");
+para("La Tabla {{Cumplimiento de los requerimientos del Producto 1}} contrasta el módulo entregado con los requerimientos técnicos y funcionales definidos en la especificación del Producto 1. Los principales cambios de diseño se justificaron en el Producto 2; las demás diferencias se indican en la propia tabla.");
 table([["Requisito", 1.3], ["Estado", 1.15], ["Cómo se cumple", 3.35]], [
   ["RI-01 Ingreso de usuario", "Cumple con cambio", "El supervisor introduce un PIN numérico en la pantalla Setup antes de entregar el visor, en lugar de un nombre de usuario"],
   ["RI-02 Estado diegético de cada sala", "Cumple con cambio", "El estado se muestra en el propio entorno: puerta cerrada o abierta (sala 1), luz e icono rojo o verde en cada módulo (sala 2), zona obstruida o despejada (sala 3), huecos resueltos iluminados (sala 4) y huecos de bloque en verde. No hay un indicador común de «en proceso»"],
@@ -384,16 +384,16 @@ table([["Requisito", 1.3], ["Estado", 1.15], ["Cómo se cumple", 3.35]], [
   ["RI-04 Mapeo de mandos", "Cumple con cambio", "Agarre con el botón de agarre (grip); las pulsaciones se hacen tocando el botón con el cuerpo del mando, sin gatillo"],
   ["RI-05 Persistencia y exportación de datos", "Cumple con cambio", "Un archivo JSON por participante en el visor, enviado al servidor; los pendientes se envían solos al abrir Setup"],
   ["RF-01 Validación del usuario", "Cumple con cambio", "PIN de cuatro cifras validado en Setup, con propuesta del siguiente correlativo"],
-  ["RF-02 Secuenciación de escenarios", "Cumple", "El Director habilita cada sala al completar o agotar el tiempo de la anterior, con apertura de puertas y traslados"],
+  ["RF-02 Secuenciación de escenarios", "Cumple con cambio", "El Director habilita cada sala al completar la anterior, con apertura de puertas y traslados, y también al agotarse su tiempo, para que ningún estudiante quede detenido en una sala"],
   ["RF-03 Métricas temporales", "Cumple", "Inicio, fin y duración de la sesión y de cada sala; duración de cada intento, selección y colocación"],
   ["RF-04 Interacción física y lógica", "Cumple", "Intentos con su secuencia y porcentaje de solución, bloques agarrados y conectados, y errores clasificados por tipo"],
   ["RF-05 Escritura de datos", "Cumple con cambio", "Archivo JSON jerárquico por sesión, sala e intento, en lugar de CSV"],
-  ["RF-06 Temporizador", "Cumple con cambio", "15 minutos de sesión, visibles en cada sala, y un máximo de 5 por sala"],
-  ["RF-07 Narración por voz", "Cumple", "Narrador con voz y texto en todas las salas"],
+  ["RF-06 Temporizador", "Cumple con cambio", "15 minutos de sesión, visibles en cada sala, y un máximo de 5 por sala. No hay avisos narrados del tiempo restante"],
+  ["RF-07 Narración por voz", "Cumple parcialmente", "Narrador con voz y texto en todas las salas, en español; no incluye otros idiomas"],
   ["RF-08 Reinicio supervisado", "No implementado", "Al cerrarse la aplicación la sesión queda guardada y se envía en la siguiente apertura; un reinicio de la sala por el supervisor queda como mejora futura"],
   ["RNF-01 Al menos 60 FPS", "Cumple, sin medición formal", "Optimizaciones aplicadas (sección {{§Rendimiento}}); sin caídas perceptibles en las sesiones en el visor y sin medición instrumental de fotogramas por segundo"],
   ["RNF-02 Tiempo de carga y transición", "Cumple, sin medición formal", "Una sola escena de juego, cargada al empezar, y traslados entre salas con fundido a negro; sin medición instrumental del tiempo de carga"],
-  ["RNF-03 Integridad de la telemetría", "Cumple", "Informe de integridad al cerrar cada sesión, herramienta de validación del formato y registro de los archivos ya enviados"],
+  ["RNF-03 Integridad de la telemetría", "Cumple", "Archivo en el almacenamiento propio de la aplicación, extraíble por cable; informe de integridad al cerrar cada sesión, herramienta de validación del formato y registro de los archivos ya enviados"],
   ["RNF-04 Funcionamiento sin conexión", "Cumple", "Toda la experiencia funciona sin red; el envío de datos es opcional y se reintenta"],
 ], { title: "Cumplimiento de los requerimientos del Producto 1", sz: 17 });
 
@@ -403,7 +403,7 @@ heading(1, "Entrega técnica del módulo inmersivo", { newPage: true });
 
 heading(2, "Contenido de la entrega");
 para("La entrega se compone del proyecto de Unity completo, con su historial, y de los archivos asociados de la Tabla {{Contenido de la entrega}}. Todo se encuentra en el repositorio github.com/datascienceyt/codea2, rama dev.");
-table([["Elemento", 1.4], ["Ubicación", 1.7], ["Contenido", 3]], [
+table([["Elemento", 1.3], ["Ubicación", 2.15], ["Contenido", 2.65]], [
   ["Proyecto de Unity", "Raíz del repositorio", "Escenas, scripts, modelos, materiales, sonidos y configuración, listo para abrir con Unity 6000.4.1f1"],
   ["Aplicación compilada", "Build/app.apk", "APK de la versión de entrega 1.0.0 (código de versión 2) para instalar en Meta Quest"],
   ["Documentación técnica", "Context.md", "Documento de referencia del sistema completo: arquitectura, sistemas, salas, narración, telemetría, decisiones de diseño, problemas conocidos y comprobaciones"],
@@ -456,7 +456,8 @@ table([["Carpeta", 1.2], ["Contenido", 4]], [
   ["Editor", "Herramientas del menú Tools → Codea, editor de niveles y comprobaciones automáticas"],
   ["Prefabs", "Piezas reutilizables: bloques, fichas, huecos, botones, módulos de la sala 2, tutorial y jugador"],
   ["Levels", "Niveles de la sala 1 en JSON"],
-  ["3D Models, CustomMaterials, 2D", "Modelos, materiales, sombreadores, imágenes de la interfaz y pliegos de figuras"],
+  ["Resources", "Dirección del servidor (ServidorDatos) y sonidos que se cargan por código"],
+  ["3D Models, CustomMaterials, Materials, Textures, 2D", "Modelos, materiales, sombreadores, imágenes de la interfaz y pliegos de figuras"],
   ["Sounds", "Efectos y locuciones de la narración (VoiceLines/Camila)"],
   ["Narrativa.csv", "Guion: identificador y texto de cada frase"],
 ], { title: "Estructura de Assets/_Main" });
@@ -486,7 +487,7 @@ table([["Subsistema", 1.1], ["Responsabilidad", 2.6], ["Componentes principales"
   ["Salas", "Lógica de cada reto y su conexión con el registro", "Scenario1Controller a Scenario4Controller, LevelLoader, Bot, SystemModule, RoboticArm, ArmTypeSocket, ShapeSocket"],
   ["Dificultad", "Configura cada sala según la dificultad, en una sola escena", "DifficultyApplier, DifficultyVariant, DifficultyOnly"],
   ["Interacción", "Agarre y suelta como eventos, teletransporte e interacción con el cuerpo del mando", "VRGrabEvents, Teleporter, ControllerReach"],
-  ["Telemetría", "Registro en JSON, envío y sesiones pendientes", "TelemetryManager, TelemetryData, JSONUploader, TelemetryOutbox"],
+  ["Telemetría", "Registro en JSON, envío y sesiones pendientes", "TelemetryManager, TelemetryData.cs (modelo de datos), JSONUploader, TelemetryOutbox"],
 ], { title: "Subsistemas y componentes principales" });
 
 heading(2, "Interacciones implementadas");
@@ -532,7 +533,8 @@ table([["Mejora", 3.2], ["Motivo", 2.6]], [
   ["Medición del rendimiento en el visor con OVR Metrics Tool", "Confirmar con cifras RNF-01 y RNF-02, que en esta entrega no se midieron"],
   ["Perfil gráfico propio del visor, ajustado con mediciones", "El visor comparte el perfil gráfico con el editor; ya no usa antialiasing ni sombras lejanas, pero un perfil propio permitiría ajustarlo más"],
   ["Iconos en los bloques de instrucciones (salas 1 y 3)", "Los bloques llevan solo texto; un icono ayudaría a quien lee con dificultad"],
-  ["Aviso de tiempo restante", "El límite de cinco minutos por sala no se muestra y la sala se cierra sin aviso previo"],
+  ["Narración en otros idiomas (RF-07)", "La narración está solo en español"],
+  ["Aviso de tiempo restante", "Completar RF-06: el límite de cinco minutos por sala no se muestra y la sala se cierra sin aviso previo"],
   ["Servidor con conexión cifrada (https)", "La dirección actual es http://, por lo que la clave y los datos viajan sin cifrar"],
   ["Validación completa con seguimiento de manos", "Las manos están habilitadas pero no se validaron con estudiantes"],
   ["Indicador común de progreso de la misión", "Completar RI-02 con un estado «en proceso» visible en todas las salas"],
