@@ -232,7 +232,7 @@ const CODIGO = (() => {
 heading(1, "Optimización técnica del módulo");
 
 heading(2, "Propósito");
-para("El presente informe técnico documenta la tercera y última etapa del desarrollo del módulo inmersivo Codea VR, comprendida entre la entrega del Producto 2 (24 de octubre de 2026) y la entrega final. El Producto 1 estableció los requerimientos técnicos y funcionales y el diseño del módulo, y el Producto 2 documentó su implementación, la integración de los recursos 3D y las interacciones, y las pruebas preliminares con usuarios clave y estudiantes. Este documento recoge los ajustes de optimización aplicados a partir de esas pruebas, la validación funcional final y la entrega técnica del módulo: proyecto, instrucciones de instalación y configuración en Meta Quest, documentación técnica y preparación de la transferencia al equipo del proyecto. La sesión técnica, celebrada después de la entrega, se recoge en el anexo (capítulo {{§Anexo: sesión de transferencia técnica}}).");
+para("El presente informe técnico documenta la tercera y última etapa del desarrollo del módulo inmersivo Codea VR, comprendida entre la entrega del Producto 2 (24 de octubre de 2026) y la entrega final. El Producto 1 estableció los requerimientos técnicos y funcionales y el diseño del módulo, y el Producto 2 documentó su implementación, la integración de los recursos 3D y las interacciones, y las pruebas preliminares con usuarios clave y estudiantes. Este documento recoge los ajustes de optimización aplicados a partir de esas pruebas, la validación funcional final y la entrega técnica del módulo: proyecto, instrucciones de instalación y configuración en Meta Quest, documentación técnica y transferencia. La sesión técnica, celebrada después de la entrega, se recoge en el anexo (capítulo {{§Anexo: sesión de transferencia técnica}}).");
 
 heading(2, "Estado del módulo al cierre");
 para("Al cierre del proyecto, el módulo es una experiencia completa de principio a fin en sus dos dificultades. La Tabla {{Ficha técnica del módulo entregado}} resume sus características; el detalle de su funcionamiento se describió en el Producto 2 y la documentación de entrega se recoge en el capítulo {{§Entrega técnica del módulo inmersivo}}.");
@@ -540,21 +540,22 @@ table([["Mejora", 3.2], ["Motivo", 2.6]], [
 
 heading(2, "Sesión de transferencia técnica");
 para("El 11 de noviembre de 2026 se capacitó a estudiantes en el uso del módulo con los visores Meta Quest 3S. Esa sesión sirvió además como prueba final en el visor (sección {{§Registro de pruebas finales}}).");
-para("Para la sesión técnica con el equipo del proyecto se preparó el programa de la Tabla {{Programa de la sesión de transferencia técnica}}. La sesión se recoge en el anexo (capítulo {{§Anexo: sesión de transferencia técnica}}).");
-table([["Bloque", 1.4], ["Contenido", 4]], [
-  ["Funcionamiento del módulo", "Recorrido completo en el visor en las dos dificultades: supervisor, tutorial, cuatro salas, cierre y envío de datos"],
-  ["Instalación y configuración", "Modo de desarrollador, instalación del APK, actualización, extracción de datos y parámetros de la Tabla {{Parámetros de configuración}}"],
-  ["Estructura y código", "Escenas, carpetas, subsistemas, Director y narración; dónde está cada parte"],
-  ["Ajustes habituales", "Cambiar una frase y su audio, un problema de la sala 2, un nivel de la sala 1 y los tiempos; uso de las herramientas de verificación"],
-  ["Registro de datos", "Formato del JSON, variables y su interpretación, servidor y sesiones pendientes"],
-  ["Preguntas y pendientes", "Recomendaciones de mantenimiento y mejoras futuras"],
-], { title: "Programa de la sesión de transferencia técnica" });
+para("La sesión técnica se recoge en el anexo (capítulo {{§Anexo: sesión de transferencia técnica}}).");
 
 // --- Anexo: posterior a la entrega, con su propia fecha ---
 
 heading(1, "Anexo: sesión de transferencia técnica", { newPage: true });
 para("Con posterioridad a la entrega de este informe, el 18 de noviembre de 2026, se realizó la sesión de entrega y capacitación técnica con profesores de Computación y estudiantes de TIC (Figura {{Sesión de transferencia técnica, 18/11/2026}}).");
-para("Se apoyó en la presentación Docs/Capacitacion-Tecnica-Codigo.pptx, de 38 diapositivas con notas para el presentador, que trata el proyecto, su arquitectura, el sistema de bloques, las cuatro salas, la orquestación, los datos y el trabajo con el proyecto.");
+para("Se expuso completa la presentación Docs/Capacitacion-Tecnica-Codigo.pptx, de 38 diapositivas, con el contenido de la Tabla {{Contenido de la sesión de transferencia técnica}}, y se resolvieron las dudas de los asistentes.");
+table([["Bloque", 1.4], ["Contenido", 4]], [
+  ["El proyecto", "Objetivo del módulo, recorrido de una sesión y tecnologías usadas"],
+  ["Arquitectura", "Escenas, carpetas y subsistemas, y dónde está cada parte"],
+  ["Sistema de bloques", "Bloques, huecos, filas y ejecución de los programas que arma el estudiante"],
+  ["Las cuatro salas", "Qué enseña cada sala, sus clases principales y ejemplos de su contenido (un nivel de la sala 1 y un módulo de la sala 2)"],
+  ["Orquestación", "Director y pasos de la experiencia, narración, dificultades y relojes"],
+  ["Datos", "Formato del registro, variables, envío al servidor y sesiones pendientes"],
+  ["Trabajar con el proyecto", "Herramientas del menú Tools → Codea, cambios habituales y documentación"],
+], { title: "Contenido de la sesión de transferencia técnica" });
 figure(path.join(__dirname, "..", "Entregable-Mes3", "fotos", "presentacion_1811_sala.jpg"), "Sesión de transferencia técnica, 18/11/2026", null, 7);
 
 
