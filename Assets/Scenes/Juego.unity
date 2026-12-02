@@ -21454,7 +21454,7 @@ MonoBehaviour:
   hintLines:
     name: Ayudas
     entries:
-    - clip: {fileID: 0}
+    - clip: {fileID: 8300000, guid: 5d2fbf2af276a5f4181cef4dbdcf1fb2, type: 3}
       textId: 22
   hintMaxWaitSeconds: 6
   audioSource: {fileID: 1195506164}
@@ -31739,6 +31739,7 @@ MonoBehaviour:
   challengeId: escenario3
   startChallengeOnStart: 0
   lockPiecesDuringNarration: 1
+  showHints: 1
   OnScenarioFinished:
     m_PersistentCalls:
       m_Calls: []
@@ -40076,6 +40077,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TelemetryManager
   saveInterval: 10
+  detectPausesInEditor: 0
 --- !u!1001 &4127098269057428473
 PrefabInstance:
   m_ObjectHideFlags: 0
