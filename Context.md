@@ -270,7 +270,7 @@ Cerrado así, por decisión del usuario: la **prueba final en el visor es la cap
 (sin resultado anotado: no hay registro de observaciones); **RNF-01 y RNF-02 "Cumple, sin medición formal"** (no se midió con OVR
 Metrics; queda como mejora futura); los audios 9.1, 9.2, 11, 12, 13, 14.1, 14.2, 15, 17 y 22
 **grabados el 30/11 y asignados el 01/12/2026**, junto con e1–e5 regrabadas (m4a en `Docs/Locuciones/Originales m4a (30-11)/`;
-APK sin recompilar todavía); alturas y feedback del Esc. 2
+APK 1.0.0 (código 2) recompilado el 01/12/2026 con ellos); alturas y feedback del Esc. 2
 se dan por suficientes; **transferencia técnica del 18/11/2026** (en el anexo del informe, capítulo 4, como posterior a la entrega) con `Docs/Capacitacion-Tecnica-Codigo.pptx`. Fotos de las dos
 sesiones en `Docs/Entregable-Mes3/fotos/`. El texto entre ⟨ ⟩ del script sigue saliendo en rojo si se añade algo pendiente. Figuras en `Docs/Entregable-Mes3/capturas/` (`CODEA_CAPTURAS` con esa carpeta y
 `CodeaCaptures.RunBatch`). El proyecto pasa a la **versión 1.0.0** (código 2) en `ProjectSettings`.
